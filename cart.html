@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>VØID – Panier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">VØID</div>
+    <nav>
+      <a href="index.html">New</a>
+      <a href="shop.html">Shop</a>
+      <a href="#">About us</a>
+      <a href="#">Contact</a>
+      <a href="#cart" class="cart-icon">🛒</a>
+    </nav>
+  </header>
+
+  <section class="cart-section">
+    <h2>Mon Panier</h2>
+    <div id="cart-items"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 VØID – Streetwear Brand</p>
+  </footer>
+
+  <script>
+    const cartItemsContainer = document.getElementById('cart-items');
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    if(cart.length === 0){
+      cartItemsContainer.innerHTML = "<p>Votre panier est vide 😢</p>";
+    } else {
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}" style="width:100px; margin-right:20px;">
+          <span>${item.name}</span>
+        </div>
+      `).join('');
+    }
+
+    // Redirection logo vers accueil
+    const logo = document.querySelector('.logo');
+    logo.addEventListener('click', () => window.location.href = 'index.html');
+  </script>
+</body>
+</html>
